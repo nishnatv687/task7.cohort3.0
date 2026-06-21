@@ -52,6 +52,8 @@ const ui = ()=>{
             </div>
             </div>`
 
+    });
+
     let pending = 0;
     let completed = 0;
     taskdata.forEach((elem)=>{
@@ -60,10 +62,10 @@ const ui = ()=>{
         } else {
             completed++;
         }
-    });
+
+    }); 
     pendingCount.textContent = pending;
     completedCount.textContent = completed;
-}); 
 };
 
 let taskdata=[];
