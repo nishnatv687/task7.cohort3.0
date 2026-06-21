@@ -1,0 +1,596 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    width: 100%;
+    height: 100%;
+    background-color: rgb(255, 254, 254);
+}
+main{
+    gap: 15px;
+    overflow-y: auto;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    display: flex;
+    padding: 10px;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.233);
+}
+nav{
+  height: 13%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+nav h1{
+    font-size: 50px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+nav p{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: rgb(87, 87, 87);
+    font-size: 25px;
+}
+.btns{
+    height: 15%;
+    width: 50%;
+    display: flex;
+    gap: 10px;
+    justify-content: space-around;
+    align-items: center;
+}
+.addtask{
+    height: 35px;
+    width: 130px;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid rgb(118, 118, 118);
+    background-color: rgb(110, 127, 255);
+    color: white;
+}
+.addtask:hover{
+    background-color: rgb(72, 72, 255);
+    cursor: pointer;
+}
+#category{
+    height: 35px;
+    width: 130px;
+    border-radius: 10px;
+    border: 1px solid rgb(118, 118, 118);
+    outline: none;
+    cursor: pointer;
+}
+#category:hover{
+    background-color: rgb(253, 243, 230);
+}
+.themebtn{
+    height: 35px;
+    width: 130px;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid rgb(118, 118, 118);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.themebtn:hover{
+    background-color: rgb(134, 132, 132);
+}
+.forms{
+    height: 50%;
+    width: 50%;
+    background-color: rgb(235, 237, 237);
+    display: none;
+    border-radius: 25px;
+    position: absolute;
+    top: 9rem;
+    z-index: 1;
+}
+form{
+    width: 60%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+.image{
+    height: 100%;
+    width: 40%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} 
+.image img{
+    object-fit: cover;
+    width: 105%;
+    height: 110%;
+    border-radius:70px;
+}
+form h1{
+    font-size: 50px;
+   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.task{
+    width: 70%;
+    height: 10%;
+    border-radius: 10px;
+    border: 1px solid gray;
+    outline: none;
+}
+.Task-info{
+    width: 70%;
+    height: 20%;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid gray;
+}
+.create{
+    position: relative;
+    top: 4%;
+    height:100%;
+    width: 30%;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    border: 1px solid gray;
+    background-color: rgb(203, 236, 255);
+    color: black;
+}
+.form-btn{
+    height: 10%;
+    display: flex;
+    width: 70%;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 5px;
+}
+.close{
+    position: relative;
+    top: 4%;
+    height:100%;
+    width: 30%;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    border: 1px solid gray;
+    background-color: rgb(250, 61, 61);
+    color: black;
+}
+.close:hover{
+    background-color: red;
+}
+.task-container{
+    width: 70%;
+    background-color: rgb(233, 250, 250);
+    border: 1px solid rgba(128, 128, 128, 0.556);
+    border-radius: 10px;
+    display: none;
+    flex-direction:column;
+    align-items: center;
+    padding: 22px;
+    gap: 10px;
+    height: auto;
+    padding-top: 5px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+.task-card{
+    position: relative;
+    top: 10px;
+    height: 130px;
+    width: 85%;
+    background-color: rgb(255, 236, 212);
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.399);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.10);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+}
+.blur{
+    filter: blur(5px);
+    pointer-events: none;
+}
+.card-content h3{
+    display: flex;
+    align-items: center;
+    font-size: 30px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.card-content{
+    width: auto;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.card-content h4{
+    width: auto;
+    color: rgb(97, 97, 97);
+}
+.card-content h5{
+    width: auto;
+    color: rgb(252, 157, 5);
+}
+.card-content h6{
+    width: auto;
+}
+.card-btns{
+    height: 100%;
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.edit{
+    cursor: pointer;
+    height: 40px;
+    width: 80px;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid rgba(128, 128, 128, 0.527);
+    background-color: rgb(158, 242, 255);
+}
+.complete{
+    cursor: pointer;
+   height: 40px;
+    width: 100px;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid rgba(128, 128, 128, 0.473);
+    background-color: rgb(131, 255, 131);
+}
+.delete{
+    cursor: pointer;
+     height: 40px;
+    width: 80px;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid rgba(128, 128, 128, 0.418);
+    background-color: rgb(255, 111, 72);
+}
+.edit:hover{
+    background-color: rgb(70, 230, 255);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+.complete:hover{
+     background-color: rgb(79, 255, 79);
+     box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+.delete:hover{
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+      background-color: rgb(255, 55, 0);
+}
+.dark{
+    background-color: #121212;
+}
+
+.dark main{
+    background-color: #1e1e1e;
+    color: white;
+}
+
+.dark nav p{
+    color: #cfcfcf;
+}
+
+.dark .task-container{
+    background-color: rgb(233, 250, 250);
+    border-color: #444;
+}
+
+.dark .task-card{
+    background-color: rgb(255, 236, 212);
+    color: white;
+}
+
+.dark .card-content h4,
+.dark .card-content h6{
+    color: black;
+}
+
+.dark .forms{
+    background-color: #2b2b2b;
+    color: white;
+}
+
+.dark .task,
+.dark .Task-info,
+.dark #category,
+.dark .dom-btn,
+.dark .render-btn{
+    background-color: #444;
+    color: white;
+    border: 1px solid #666;
+}
+
+.dark .themebtn{
+    background-color: #444;
+    color: white;
+}
+.dark .task-card h3{
+    color: black;
+}
+.dom-btn{
+    height: 35px;
+    width: 130px;
+    border-radius: 10px;
+    border: 1px solid grey;
+    cursor: pointer;
+    outline: none;
+}
+.dom-btn:hover{
+    background-color: rgb(255, 204, 145);
+}
+.dom-section{
+    align-items: center;
+    gap: 15px;
+    display: none;
+    flex-direction: column;
+    height: 40%;
+    width: 50%;
+    background-color: rgb(101, 255, 204);
+    position: absolute;
+    top: 7rem;
+    left: 24rem;
+    border-radius: 10px;
+    border: 1px solid grey;
+}
+.dom-section h2{
+    font-size: 60px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.bubble-btn{
+    height: 40px;
+    width:190px;
+    border-radius: 10px;
+    border: 1px solid grey;
+    outline: none;
+    cursor: pointer;
+    background-color: rgb(103, 250, 255);    
+}
+.capture-btn{
+    height: 40px;
+    width:190px;
+    border-radius: 10px;
+    border: 1px solid grey;
+    outline: none;
+    cursor: pointer;
+    background-color: rgb(255, 214, 103); 
+}
+.back{
+    height: 35px;
+    width: 100px;
+     border-radius: 10px;
+    border: 1px solid grey;
+    outline: none;
+    cursor: pointer;
+    background-color: rgb(255, 82, 82);
+}
+.bubble-btn:hover{
+       background-color: rgb(0, 229, 255); 
+       box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+.capture-btn:hover{
+    background-color: rgb(255, 197, 38);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+.back:hover,.bubble-back:hover{
+     background-color: rgb(252, 48, 48);
+     box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+.bubbling-page{
+    height: 40%;
+    background-color: rgb(152, 255, 248);
+    width: 50%;
+    position: absolute;
+    left: 24rem;
+    top: 7rem;
+    border-radius: 10px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+    border: 1px solid grey;
+}
+.outer,.outer2{
+    width:300px;
+    height:300px;
+    border:2px solid black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius: 10px;
+}
+.middle,.middle2{
+    width:200px;
+    height:200px;
+    border:2px solid red;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius: 10px;
+}
+.inner,.inner2{
+    width:100px;
+    height:100px;
+    border:2px solid blue;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    border-radius: 10px;
+}
+.bubble-back,.capture-back,.render-back{
+    height: 35px;
+    width: 100px;
+    border-radius: 10px;
+    border: 1px solid grey;
+    outline: none;
+    cursor: pointer;
+    background-color: rgb(255, 82, 82);
+}
+.capturing-page{
+     height: 40%;
+    background-color: rgb(255, 222, 152);
+    width: 50%;
+    position: absolute;
+    left: 24rem;
+    top: 7rem;
+    border-radius: 10px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+    border: 1px solid grey;
+}
+.rendering-page{
+    height: 100%;
+    width: 100%;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    background-color: antiquewhite;
+}
+.box{
+    width:200px;
+    padding:15px;
+    background:#fff;
+    border:1px solid gray;
+    border-radius:10px;
+    text-align:center;
+}
+.render-btn{
+    height: 35px;
+    width: 150px;
+    border-radius: 10px;
+    border: 1px solid grey;
+    cursor: pointer;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    outline: none;
+}
+.render-btn:hover{
+    background-color: rgb(204, 161, 255);
+}
+.render-back{
+    position: relative;
+    top: 30px;
+}
+.counters{
+    margin-top: -40px;
+    display: flex;
+    gap: 20px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 16px;
+}
+.pending-count{
+    color: rgb(255, 111, 72);
+    font-weight: bold;
+}
+.completed-count{
+    color: rgb(79, 200, 79);
+    font-weight: bold;
+}
+@media (max-width: 768px) {
+
+    nav h1{
+        font-size: 32px;
+    }
+    nav p{
+        font-size: 16px;
+        text-align: center;
+        padding: 0 10px;
+    }
+    .btns{
+        width: 95%;
+        flex-wrap: wrap;
+        height: auto;
+        gap: 10px;
+        padding: 10px 0;
+    }
+    .addtask, #category, .themebtn, .dom-btn, .render-btn{
+        width: 45%;
+    }
+    .counters{
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+    .forms{
+        width: 90%;
+        height: auto;
+        top: 5rem;
+        flex-direction: column;
+        padding: 15px 0;
+    }
+    form{
+        width: 90%;
+    }
+    .task, .Task-info{
+        width: 90%;
+    }
+    .form-btn{
+        width: 90%;
+    }
+    .image{
+        width: 60%;
+        height: 120px;
+    }
+
+    .task-container{
+        width: 92%;
+    }
+    .task-card{
+        flex-direction: column;
+        height: auto;
+        padding: 15px 0;
+        width: 90%;
+    }
+    .card-btns{
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .dom-section, .bubbling-page, .capturing-page{
+        width: 92%;
+        left: 4%;
+        height: auto;
+        padding: 15px 0;
+    }
+    .dom-section h2{
+        font-size: 32px;
+    }
+
+    .outer, .outer2{
+        width: 220px;
+        height: 220px;
+    }
+    .middle, .middle2{
+        width: 140px;
+        height: 140px;
+    }
+    .inner, .inner2{
+        width: 70px;
+        height: 70px;
+        font-size: 12px;
+    }
+
+    .rendering-page .box{
+        width: 160px;
+        font-size: 14px;
+    }
+}

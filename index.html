@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <main>
+        <nav>
+            <h1>Task Manager</h1>
+            <p>Organize your tasks,Stay productive</p>
+        </nav>
+
+        <div class="btns">
+            <button class="addtask">+Add Task</button>
+            <select id="category">
+                <option selected disabled value="all">All-Categories</option>
+                 <option>Study</option>
+                 <option>Work</option>
+                 <option>Personal</option>
+                 <option >Work</option>
+            </select>
+            <button class="themebtn">🌙 Dark Mode</button>
+            <button class="dom-btn">DOM-Section</button>
+            <button class="render-btn">BROWSER RENDERING</button>
+        </div>
+        <div class="counters">
+          <p>Pending: <span class="pending-count">0</span></p>
+          <p>Completed: <span class="completed-count">0</span></p>
+          </div>
+
+        <div class="forms">
+            <form>
+                <h1>ADD Task</h1>
+                <input class="task" type="text" placeholder="Task Tittle">
+                <input class="Task-info" type="text" placeholder="Task-info">
+                <div class="form-btn">
+                <button class="create">Create</button>
+                <button class="close">Close</button>
+                </div>
+            </form>
+            <div class="image">
+                <img src="./4345800-removebg-preview.png" alt="">
+            </div>
+        </div>
+
+        <div class="task-container">
+        </div>
+    </main>
+     <div class="dom-section">
+            <h2>DOM-SECTION</h2>
+            <button class="bubble-btn">EVENT-BUBBLING</button>
+            <button class="capture-btn">EVENT CAPTURING</button>
+            <button class="back">BACK</button>
+            <div class="dom-content"></div>
+        </div>
+    <div class="bubbling-page">
+        <h1>EVENT-BUBBLING</h1>
+        <div class="outer">
+            OUTER
+            <div class="middle">
+                MIDDLE
+                <div class="inner">
+                    INNER
+                </div>
+            </div>
+        </div>
+        
+        <button class="bubble-back">BACK</button>
+    </div>
+    <div class="capturing-page">
+    <h1>EVENT CAPTURING</h1>
+    <div class="outer2">
+        OUTER
+        <div class="middle2">
+            MIDDLE
+            <div class="inner2">
+                INNER
+            </div>
+        </div>
+    </div>
+
+    <button class="capture-back">BACK</button>
+
+    </div>
+    <div class="rendering-page">
+    <h1>Browser Rendering Pipeline</h1>
+    <div class="box">HTML</div>
+    ↓
+    <div class="box">DOM Tree</div>
+    ↓
+    <div class="box">CSSOM Tree</div>
+    ↓
+    <div class="box">Render Tree</div>
+    ↓
+    <div class="box">Layout</div>
+    ↓
+    <div class="box">Paint</div>
+    <button class="render-back">BACK</button>
+</div>
+    <script src="./script.js"></script>
+</body>
+</html>
